@@ -1,3 +1,5 @@
 # Shorts de ciência
 
-Arquivos de vídeo do canal Urso Quântico, usados para programar as postagens.
+Motor de animação e roteiro de produção do canal Urso Quântico. Comece pelo `GUIA.md`. A lista de temas está em `temas.md`.
+
+A fonte Inter (`motor/fontes`) é distribuída sob a SIL Open Font License.
