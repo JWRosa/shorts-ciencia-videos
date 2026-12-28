@@ -84,10 +84,19 @@ def sC7(B,t):
         x,y,_,_=at(C,(0,3.0,0));f=math.exp(-(t-T0)*1.0);glow(B,x,y,60+190*(1-math.exp(-(t-T0)*3)),np.array([1.,.82,.58]),(1.5*f+.10)*g*(1-ss(21.5,24,t)))
         s=ss(20.4,25.5,t);n=16000;v=SMQ[:,0];yy=.1+4.6*s*v;rad=(.22+.35*v+1.5*np.clip((v-.72)/.28,0,1)**.7*s)*np.sqrt(SMQ[:,1]);an=SMQ[:,2]*6.283+t*.5+v*4;p=np.stack([rad*np.cos(an)+.12*np.sin(v*14+t),yy+.25*np.sin(an*3)*(v>.72),rad*np.sin(an)],1);draw(B,p,lerp(EMB*.8,ASH*.55,np.clip(v*1.3-.2*(1-s),0,1)[:,None])*(.24*g*s),.022,C,maxr=7)
 # ---------- tamanho real da area, vista de cima
-def sD7(B,t):
-    g=win(t,25.85,33.1,.45,.5)
+PMAR=geo(-83.6,20.5)   # ponto no mar do Caribe, longe da ilha: so comparacao de escala
+def camM(t):
+    k=ss(27.05,28.0,t);d=math.exp(lerp(math.log(17.5),math.log(.0706),k));tg=lerp(np.array([0,0,.4],float),PMAR.astype(float),1-(1-ss(26.9,27.6,t))**2);return cam(tg+np.array([0,d*.97,-d*.24]),tg,0,1350)
+def circM(C):
+    q=(RGH*(2/111.2)+PMAR).astype(np.float32);x,y,z,k=proj(q,C);return x,y
+def sM7(B,t):
+    g=win(t,25.85,28.15,.45,.35)
     if g<=0:return
-    s_=172.;q,w,d=C2_;a=.05*(t-26);Q=rotY(q,a);rad=2.*eo(26.3,27.4,t);dist=np.hypot(Q[:,0],Q[:,2]);x=CX+Q[:,0]*s_;y=CY-Q[:,2]*s_;ins=dist<rad;c=np.where(ins[:,None],ASH*(.10+.05*d[:,None])+EMB*(.16*np.maximum(np.sin(d*80+t*4),0)**6)[:,None],citycol(C2_,t,1.)*.62);jx=np.where(ins,J7[:,0]*7,0);jy=np.where(ins,J7[:,2]*7,0);fy=np.clip((1560-y)/260,0,1);ok=y<1560;c=c*fy[:,None];dots(B,(x+jx)[ok],(y+jy)[ok],(x+jx)[ok],(y+jy)[ok],1.5,(c*g)[ok])
+    C=camM(t);mapa(B,C,g*(1-ss(27.3,27.7,t)),t);x,y=circM(C);dots(B,x,y,x,y,lerp(1.6,3.2,ss(27.2,27.9,t)),np.tile(EMB*(.95*g),(len(x),1)))
+def sD7(B,t):
+    g=win(t,27.75,33.1,.35,.5)
+    if g<=0:return
+    s_=172.;q,w,d=C2_;a=.05*(t-26);Q=rotY(q,a);rad=2.;dist=np.hypot(Q[:,0],Q[:,2]);x=CX+Q[:,0]*s_;y=CY-Q[:,2]*s_;ins=dist<rad;c=np.where(ins[:,None],ASH*(.10+.05*d[:,None])+EMB*(.16*np.maximum(np.sin(d*80+t*4),0)**6)[:,None],citycol(C2_,t,1.)*.62);jx=np.where(ins,J7[:,0]*7,0);jy=np.where(ins,J7[:,2]*7,0);fy=np.clip((1560-y)/260,0,1);ok=y<1560;c=c*fy[:,None];dots(B,(x+jx)[ok],(y+jy)[ok],(x+jx)[ok],(y+jy)[ok],1.5,(c*g)[ok])
     R_=rad*s_
     for m,al in((1,1.),(1.012,.4)):px,py=CX+RG[:,0]*R_*m,CY+RG[:,1]*R_*m;dots(B,px,py,px,py,3.2,np.tile(EMB*(.95*g*al),(len(RG),1)))
     glow(B,CX,CY,8,WH,1.1*g);k=cl((t-29.5)/2.6)
@@ -177,8 +186,12 @@ def hud7(c,t):
     tag('HIROSHIMA, JAPÃO','6 DE AGOSTO DE 1945',win(t,14.5,18.9,.35,.3),OC_,64)
     a=win(t,21.7,23.4,.2,.3)
     if a>0:txt(c,'+3.000 °C',540,330,130,OC_,a);label(c,'NO CHÃO, PERTO DO CENTRO',395,a,(1,1,1),34,3)
-    tag('HIROSHIMA, 1945','TAMANHO REAL DA ÁREA',win(t,26.2,32.7,.3,.4),OC_,60)
-    a=win(t,27.3,32.7,.3,.4)
+    a=win(t,26.0,28.0,.25,.25);tag('ÁREA DESTRUÍDA EM HIROSHIMA','NA ESCALA DESTE MAPA',a,OC_,58)
+    if a>0:
+        C=camM(t);b=a*(1-ss(27.05,27.3,t));x,y,_,_=at(C,PMAR);xc,yc,_,_=at(C,geo(-78.6,21.75));txt(c,'CUBA',xc,yc,54,(1,1,1),b)
+        if b>.01:c.set_source_rgba(*OC_,b);c.set_line_width(4);c.arc(x,y,24+3*math.sin(t*7),0,7);c.stroke();c.move_to(x,y+27);c.line_to(x,y+70);c.stroke();txt(c,'este pontinho: 4 km',x,y+116,46,OC_,b,LB)
+    tag('HIROSHIMA, 1945','TAMANHO REAL DA ÁREA',win(t,28.05,32.7,.25,.4),OC_,60)
+    a=win(t,28.1,32.7,.25,.4)
     if a>0:
         k=cl((t-29.5)/2.6);txt(c,'4 KM DE PONTA A PONTA',540,1215,50,OC_,a)
         txt(c,'2 km' if t<29.5 else f'{int(30*k+.01)} min a pé',712,CY-28,44,BC if t>=29.5 else (1,1,1),a,LB)
@@ -196,7 +209,7 @@ r.FL=[(T0,1.6),(T0+.12,.5)];r.SH=[(T0,6),(24.3,14),(24.9,10),(55.9,8),(56.8,7),(
 def frame7(t):
     B=np.zeros((H,W,3),np.float32)
     if t<2.9:sA7(B,t,1-ss(2.35,2.85,t))
-    for a,b,f in((2.3,14.3,sB7),(13.7,26.3,sC7),(25.8,33.2,sD7),(32.6,37.6,sE7),(37,42.2,sF7),(41.5,48.4,sG7),(47.9,51.8,sH7),(51.2,65.7,sI7),(64.9,END,sJ7)):
+    for a,b,f in((2.3,14.3,sB7),(13.7,26.3,sC7),(25.8,28.2,sM7),(27.7,33.2,sD7),(32.6,37.6,sE7),(37,42.2,sF7),(41.5,48.4,sG7),(47.9,51.8,sH7),(51.2,65.7,sI7),(64.9,END,sJ7)):
         if a<t<b:f(B,t)
     if t>END-.75:sA7(B,t-END,ss(END-.7,END-.05,t))
     q=cv2.resize(B,(W//4,H//4),interpolation=cv2.INTER_AREA);e=cv2.resize(q,(W//16,H//16),interpolation=cv2.INTER_AREA)
