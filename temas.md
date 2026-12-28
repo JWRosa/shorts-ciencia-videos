@@ -11,13 +11,18 @@ Atualize esta lista a cada vídeo aprovado ou reprovado. Não repita um tema fei
 | 2026-12-24 | A estrela de Belém não era uma estrela? | Cometa, conjunção, Vênus | pagode, planetas, presépio |
 | 2026-12-25 | Os três reis magos não eram três, nem reis? | O que Mateus não diz | caravana, Pérsia, relicário de Colônia |
 
+## Aguardando aprovação
+
+| Data | Tema | Ideia central | Cenas de destaque |
+|---|---|---|---|
+| 2026-12-28 | E se você caísse num buraco negro? | De fora, a queda nunca termina; por dentro, resta no máximo um minuto (o tempo do vídeo) | luz curvada por cálculo real, espaguetificação, AMANHÃ em toda direção, cronômetro, Terra |
+
 ## Ideias (confirmar os fatos antes)
 
 - Você está vendo o Sol do passado (a luz leva cerca de 8 minutos)
 - Por que o céu é escuro à noite, se há tantas estrelas?
 - O átomo é quase todo vazio?
 - Neutrinos atravessam o seu corpo agora
-- O que acontece se você cair num buraco negro?
 - O tempo passa diferente para quem está mais alto
 - De onde veio o ouro do seu anel?
 - O que havia antes do Big Bang?
