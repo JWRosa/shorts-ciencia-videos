@@ -31,7 +31,7 @@ add(X,8.2,boom(1.,90,40),.22);add(X,13.4,whoosh(.9,True,150,2500,.6),.18)
 # clarao: subida, corte, silencio, estrondo atrasado
 add(X,18.2,whoosh(1.2,True,300,9000,.97),.34);w=tt(3.6);add(X,19.4,np.sin(2*np.pi*3150*w)*np.exp(-w*1.1)*.5,.022);add(X,19.4,nz(3.,2000,9000)*np.exp(-tt(3.)*1.6)[:,None],.05)
 add(X,23.5,boom(3.4,75,22),.85);w=tt(4.2);add(X,23.6,nz(4.2,30,500)*(np.minimum(w/.15,1)*np.exp(-w*.95))[:,None],.75);w=tt(3.);add(X,24.6,nz(3.,400,2800)*((.4+.6*rng.random(len(w)//1100+1).repeat(1100)[:len(w)])*np.sin(np.pi*w/3.))[:,None],.05)
-add(X,26.3,bell(81,1.4),.05);add(X,27.0,whoosh(1.1,True,200,4500,.88),.24);add(X,27.95,boom(1.2,90,36),.34)
+add(X,26.3,whoosh(1.1,True,200,3500,.85),.18);add(X,27.4,boom(1.2,90,36),.32)
 for i in range(6):add(X,29.5+i*.433,boom(.25,140,80),.16,.2*(-1)**i)
 add(X,32.2,bell(74,1.6),.07);w=tt(3.6);add(X,33.4,np.sin(2*np.pi*(1180+160*np.sin(2*np.pi*6*w))*w)*np.sin(np.pi*w/3.6),.010)
 for i in range(70):add(X,33.4+3.8*rng.random()**.7,tick(3200),.07*rng.uniform(.4,1),rng.uniform(-.8,.8))
