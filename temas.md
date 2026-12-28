@@ -15,7 +15,8 @@ Atualize esta lista a cada vídeo aprovado ou reprovado. Não repita um tema fei
 
 | Data | Tema | Ideia central | Cenas de destaque |
 |---|---|---|---|
-| 2026-12-28 | E se você caísse num buraco negro? | De fora, a queda nunca termina; por dentro, resta no máximo um minuto (o tempo do vídeo) | luz curvada por cálculo real, espaguetificação, AMANHÃ em toda direção, cronômetro, Terra |
+| 2026-12-28 | E se fosse uma bomba atômica? | Abre com a notícia de Havana (bombas convencionais), mostra Hiroshima em escala real e termina no submarino B-59, em 1962 | mapa de Cuba, clarão, círculo de 2 km, 140 lanternas, 12.187 pontos, submarino |
+| 2026-12-28 | E se você caísse num buraco negro? (pronto, segurado a pedido de Jonas) | De fora, a queda nunca termina; por dentro, resta no máximo um minuto (o tempo do vídeo) | luz curvada por cálculo real, espaguetificação, AMANHÃ em toda direção, cronômetro, Terra |
 
 ## Ideias (confirmar os fatos antes)
 
